@@ -1,0 +1,44 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pixel Delivery</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="game-container">
+        <h1>PIXEL DELIVERY</h1>
+        <p class="subtitle">Доставь посылку в пункт назначения!</p>
+
+        <div class="game-info">
+            <span>📦 Посылка: 0 / 3</span>
+            <span>⭐ Рекорд: 0</span>
+        </div>
+
+        <canvas id="gameCanvas" width="900" height="500"></canvas>
+
+        <div class="controls">
+            <button id="startButton">Старт</button>
+            <button id="pauseButton">Пауза</button>
+            <button id="restartButton">Заново</button>
+        </div>
+
+<div class="mobile-controls">
+    <button id="leftButton">◀</button>
+    <button id="jumpButton">▲</button>
+    <button id="rightButton">▶</button>
+</div>
+
+
+        <p class="help">
+            Управление: ← → или A / D — движение,
+            SPACE или W — прыжок
+        </p>
+    </main>
+
+    <script type="module" src="main.js"></script>
+</body>
+</html>
