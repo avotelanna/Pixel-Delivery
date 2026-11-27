@@ -1,3 +1,4 @@
+import { Game } from "./Game.js";
 import { Player } from "./Player.js";
 import { keys } from "./input.js";
 import { checkPlatformCollisions } from "./collision.js";
@@ -345,27 +346,16 @@ if (gameState === "paused") {
 }
 }
 
-// Игровой цикл
-function gameLoop(timestamp) {
-    const dt = Math.min((timestamp - lastTime) / 1000, 0.05);
-    lastTime = timestamp;
+// Создание единого игрового цикла
+const game = new Game(update, render);
 
-    update(dt);
-    render();
-
-    requestAnimationFrame(gameLoop);
-}
-
-requestAnimationFrame((timestamp) => {
-    lastTime = timestamp;
-    gameLoop(timestamp);
-});
+game.start();
 
 // Кнопка старта
 document.getElementById("startButton").addEventListener("click", () => {
     if (gameState === "ready" || gameState === "paused") {
         gameState = "playing";
-        lastTime = performance.now();
+        game.resetTime();
     }
 });
 
